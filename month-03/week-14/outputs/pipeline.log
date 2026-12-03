@@ -1,0 +1,24 @@
+2026-12-03 11:30:59,055 | INFO | ========================================
+2026-12-03 11:30:59,068 | INFO | IBADAN NORTH ANALYSIS PIPELINE STARTED
+2026-12-03 11:30:59,069 | INFO | ========================================
+2026-12-03 11:30:59,069 | INFO | STAGE 1: Loading input datasets
+2026-12-03 11:31:04,098 | INFO | Loaded wards.gpkg (12 features)
+2026-12-03 11:31:04,122 | INFO | Loaded roads.gpkg (25 features)
+2026-12-03 11:31:04,135 | INFO | Loaded facilities.gpkg (41 features)
+2026-12-03 11:31:04,192 | INFO | Loaded population table (12 records)
+2026-12-03 11:31:04,193 | INFO | Input counts: 12 wards, 25 roads, 41 facilities, 12 population records
+2026-12-03 11:31:04,193 | INFO | STAGE 2: Validating and preparing spatial data
+2026-12-03 11:31:04,673 | INFO | All vector layers transformed to EPSG:32631
+2026-12-03 11:31:04,674 | INFO | STAGE 3: Calculating spatial accessibility indicators
+2026-12-03 11:31:04,841 | INFO | Health facilities counted: 41
+2026-12-03 11:31:04,910 | INFO | Nearest-road distance calculated for all wards
+2026-12-03 11:31:04,911 | INFO | STAGE 4: Integrating population and raster indicators
+2026-12-03 11:31:07,392 | INFO | Population and NDVI indicators integrated
+2026-12-03 11:31:07,393 | INFO | STAGE 5: Generating final outputs
+2026-12-03 11:31:08,447 | INFO | Created 12 records
+2026-12-03 11:31:10,780 | INFO | GeoPackage saved: E:\dev\ibadan-north-road-access\month-03\week-14\outputs\ibadan_north_indicators.gpkg
+2026-12-03 11:31:10,813 | INFO | CSV saved: E:\dev\ibadan-north-road-access\month-03\week-14\outputs\ibadan_north_indicators.csv
+2026-12-03 11:31:10,829 | INFO | Map saved: E:\dev\ibadan-north-road-access\month-03\week-14\outputs\ibadan_north_indicators.png
+2026-12-03 11:31:10,832 | INFO | ========================================
+2026-12-03 11:31:10,843 | INFO | PIPELINE COMPLETED SUCCESSFULLY
+2026-12-03 11:31:10,847 | INFO | ========================================

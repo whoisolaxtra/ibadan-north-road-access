@@ -738,6 +738,100 @@ The generated spatial outputs are stored under:
 
 **Week 13 status:** Both guided scripts and the independent batch-reprojection challenge were executed successfully. The five independent GeoPackage outputs were independently verified, and the deliberate missing-CRS test was recorded in the processing log.
 
+## Week 14 - Integrated Geospatial Analysis Pipeline
+
+Week 14 brought together the geospatial Python skills developed throughout Month 3 into a structured and reproducible analysis pipeline.
+
+The workflow integrated five datasets for the 12 wards of Ibadan North LGA:
+
+- Ward boundaries
+- Road network
+- Health facility locations
+- Ward population records
+- NDVI raster
+
+### 1. Pipeline Structure
+
+The workflow was organised into five processing stages:
+
+1. Load input datasets.
+2. Prepare and validate spatial data.
+3. Perform spatial analysis.
+4. Integrate the indicators.
+5. Generate final outputs.
+
+The pipeline uses two main modules:
+
+- [`pipeline.py`](month-03/week-14/pipeline.py) - manages the complete processing workflow.
+- [`ward_tools.py`](month-03/week-14/ward_tools.py) - contains reusable geospatial processing functions.
+
+A separate [`test_ward_tools.py`](month-03/week-14/test_ward_tools.py) script was also developed to test the toolbox functions.
+
+### 2. Indicators Calculated
+
+Four indicators were calculated for each ward:
+
+| Indicator | Description | Method |
+|---|---|---|
+| `population_2024` | Ward population | Attribute join |
+| `facility_count` | Number of mapped health facilities within each ward | Spatial join |
+| `nearest_road_m` | Distance from a ward representative point to the nearest mapped road | Nearest-distance calculation |
+| `mean_ndvi` | Mean valid NDVI value within each ward | Raster zonal statistics |
+
+All vector datasets were transformed to **EPSG:32631 - WGS 84 / UTM Zone 31N** for metric spatial analysis. The NDVI raster was already in this CRS.
+
+### 3. Key Results
+
+The pipeline successfully processed all 12 wards.
+
+- All 12 population records were matched to the ward polygons.
+- All 41 mapped health facility points were processed.
+- Nearest-road distances were calculated for all 12 wards.
+- Mean NDVI values were calculated for all 12 wards.
+- No missing values were recorded in the four final indicators.
+
+Sabo recorded the greatest representative-point distance to the nearest mapped road at approximately **1,615.34 m**, while Agbowo recorded the shortest at approximately **139.81 m**.
+
+Oke-Are recorded the highest mean NDVI value of approximately **0.7952**, while Ashi recorded the lowest at approximately **0.3094**.
+
+Five wards had zero mapped health facility points assigned through the spatial join. This reflects the supplied facility dataset and point-in-polygon method, rather than proving that those wards have no health services.
+
+### 4. Final Outputs
+
+The pipeline generated the following outputs:
+
+- [GeoPackage - Ward indicators](month-03/week-14/outputs/ibadan_north_indicators.gpkg)
+- [CSV - Ward indicators](month-03/week-14/outputs/ibadan_north_indicators.csv)
+- [Thematic map - Mean NDVI by ward](month-03/week-14/outputs/ibadan_north_indicators.png)
+- [Pipeline processing log](month-03/week-14/outputs/pipeline.log)
+
+### 5. Reproducibility
+
+The complete workflow can be executed from the repository root using:
+
+```powershell
+uv run month-03/week-14/pipeline.py
+```
+
+The pipeline successfully regenerated all four outputs during a reproducibility test.
+
+**Detailed documentation:** [Week 14 README](month-03/week-14/README.md)
+
+**Data documentation:** [Week 14 data notes](data-notes.md)
+
+**Week 14 status:** The integrated geospatial analysis pipeline executed successfully, generated the required outputs and passed independent output validation checks.
+
+## Month 3 Reflection
+
+Month 3 marked a transition from basic Python data inspection to more structured geospatial programming and automation.
+
+The exercises progressed through vector data processing, coordinate reference systems, spatial operations, raster analysis, batch processing and error handling. Working with the Ibadan North datasets helped connect Python programming concepts with practical GIS applications.
+
+The final Week 14 pipeline brought these skills together by integrating vector, tabular and raster datasets into one reproducible workflow.
+
+An important lesson from the month is that geospatial automation requires more than producing a successful script. Proper CRS management, data validation, meaningful logging, reproducibility and clear documentation are equally important.
+
+**Month 3 status:** Weeks 10-14 completed, progressing from individual geospatial Python exercises to an integrated analysis pipeline.
 ---
 
 ## Repository Structure
@@ -779,6 +873,7 @@ ibadan-north-road-access/
 │   └── week4-road-accessibility-100m.png
 │
 ├── month-03/
+│   ├── README.md
 │   ├── week-10/
 │   │   ├── README.md
 │   │   ├── explore_pandas.py
@@ -838,15 +933,26 @@ ibadan-north-road-access/
 │   │   ├── ndvi_map.png
 │   │   └── my_zonal_stats.csv
 │   │
-│   └── week-13/
+│   ├── week-13/
+│   │   ├── README.md
+│   │   ├── paths_demo.py
+│   │   ├── batch_convert.py
+│   │   ├── my_batch.py
+│   │   ├── batch_run.log
+│   │   ├── batch_summary.csv
+│   │   ├── my_batch_run.log
+│   │   └── my_batch_summary.csv
+│   │
+│   └── week-14/
 │       ├── README.md
-│       ├── paths_demo.py
-│       ├── batch_convert.py
-│       ├── batch_run.log
-│       ├── batch_summary.csv
-│       ├── my_batch.py
-│       ├── my_batch_run.log
-│       └── my_batch_summary.csv
+│       ├── pipeline.py
+│       ├── ward_tools.py
+│       ├── test_ward_tools.py
+│       └── outputs/
+│           ├── ibadan_north_indicators.gpkg
+│           ├── ibadan_north_indicators.csv
+│           ├── ibadan_north_indicators.png
+│           └── pipeline.log
 │
 ├── screenshots/
 │   ├── week5.png
