@@ -831,7 +831,7 @@ The final Week 14 pipeline brought these skills together by integrating vector, 
 
 An important lesson from the month is that geospatial automation requires more than producing a successful script. Proper CRS management, data validation, meaningful logging, reproducibility and clear documentation are equally important.
 
-**Month 3 status:** Weeks 10-14 completed, progressing from individual geospatial Python exercises to an integrated analysis pipeline.
+Month 3: Completed (Weeks 10-14). Progressed from individual geospatial Python exercises to an integrated geospatial analysis pipeline.
 ---
 
 ## Repository Structure
